@@ -8,6 +8,26 @@ Each employee can decrypt only their own salary and pay history. The employer (a
 auditor) can decrypt everything. A single publicly decryptable bit tells anyone whether the treasury covers
 the next payroll, without revealing any amount.
 
+## Live BSC testnet deployment
+
+- **Network**: BNB Smart Chain testnet (`chainId: 97`)
+- **ConfidentialPayroll**: [`0x426912d3ac6c3ef4178b95993d6681b0049f868d`](https://testnet.bscscan.com/address/0x426912d3ac6c3ef4178b95993d6681b0049f868d)
+- **Token (cUSDCMock)**: [`0xbD875FBC6048461f703691793049Da082CeF9e78`](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78)
+- **Deployer / Employer**: [`0xDaf6F0ea4d2c822D66f0923d901AFDb3BC19C1C6`](https://testnet.bscscan.com/address/0xDaf6F0ea4d2c822D66f0923d901AFDb3BC19C1C6)
+
+Verified end-to-end on-chain flow (with real Zama testnet relayer FHE input proofs):
+
+| Step | Action | Transaction |
+| --- | --- | --- |
+| 1 | Deploy `ConfidentialPayroll` | [`0x48407323…29762`](https://testnet.bscscan.com/tx/0x4840732317c42186a512977ce3a2bfff36cb68f0e6ec54464a6246da8fc29762) |
+| 2 | Mint 10,000 `USDCMock` | [`0xa2769d16…09174`](https://testnet.bscscan.com/tx/0xa2769d160dff44174d4f2757ba15c4121d81b5675d34d6b26498977ef8e09174) |
+| 3 | Approve `cUSDCMock` wrapper | [`0x50430985…47ee6`](https://testnet.bscscan.com/tx/0x5043098594982b6ee979b54a9106e700510c568b3a7cd8f9d95d691901f47ee6) |
+| 4 | Shield 10,000 USDC → `cUSDC` (`wrap`) | [`0x6b263266…925da`](https://testnet.bscscan.com/tx/0x6b2632669b4b2015a8c696f44249185918cd1a1537655ae1582e7a0f9aa925da) |
+| 5 | Authorize payroll (`setOperator`) | [`0x5d0ef6fe…915cf`](https://testnet.bscscan.com/tx/0x5d0ef6fed3826b1c97f829f850518a266d97349914a1fae1889e8513653915cf) |
+| 6 | Fund encrypted treasury (5,000 cUSDC) | [`0x9a5b83f3…dc1fb`](https://testnet.bscscan.com/tx/0x9a5b83f39cde9e2b46b85e7e9f6b93aa36ed9f464de7c1bb6acbffcb95fdc1fb) |
+| 7 | Add employee with encrypted salary (1,250 cUSDC) | [`0x4ac59417…67e6c`](https://testnet.bscscan.com/tx/0x4ac59417bdc1eddc4df2317eb5f6294b372a0821972f68fbde6188edd3f67e6c) |
+| 8 | Execute confidential payroll (`runPayroll`) | [`0x21418dd2…62a53`](https://testnet.bscscan.com/tx/0x21418dd2df871552517450bcc37a111c40fafbbab6bdfad0469baf6120362a53) |
+
 ## Architecture
 
 ```mermaid

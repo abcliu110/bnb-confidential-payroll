@@ -15,6 +15,6 @@ export const ZAMA_BSC_TESTNET = {
 } as const satisfies Record<string, string>;
 
 /** ConfidentialPayroll deployment; override with VITE_PAYROLL_ADDRESS. */
-export const PAYROLL_ADDRESS = ((import.meta.env.VITE_PAYROLL_ADDRESS as string | undefined) ?? "") as Address | "";
+export const PAYROLL_ADDRESS = ((import.meta.env.VITE_PAYROLL_ADDRESS as string | undefined) || "0x426912d3ac6c3ef4178b95993d6681b0049f868d") as Address;
 
 export const TOKEN_DECIMALS = 6;
