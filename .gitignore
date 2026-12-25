@@ -1,44 +1,32 @@
-
-!.env.example
 # dependencies and build output
-# directories
-# fhevm
-# files
-# local preview screenshots
-# secrets: never commit
-*.env
-*.key
-*.keystore
-*.log
-*.pem
-*.testnet-wallet*
-.DS_Store
+node_modules/
+dist/
+build/
+artifacts/
+cache/
+coverage/
+coverage.json
+types/
+tmp/
+contracts/ignition/deployments/chain-31337/
+fhevmTemp
 .coverage_artifacts
 .coverage_cache
 .coverage_contracts
+
+# secrets: never commit
 .env
 .env.*
-.pnp.*
+*.env
 .testnet-wallet*
-artifacts
-artifacts/
-build
-cache
-cache/
-contracts/ignition/deployments/chain-31337/
-coverage
-coverage.json
-coverage/
-deployments
-dist
-dist/
-fhevmTemp
+*.testnet-wallet*
 keystore/
-node_modules
-node_modules/
-pnpm-lock.yaml
-tmp
-types
-types/
+*.keystore
+*.pem
+*.key
+!.env.example
+
+# local preview screenshots and logs
 web-preview.png
-yarn.lock
+*.log
+.DS_Store
