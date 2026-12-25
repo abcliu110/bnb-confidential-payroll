@@ -1,0 +1,13 @@
+{
+  "name": "bnb-privacy-confidential-payroll",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Confidential Payroll on BNB Smart Chain testnet with the Zama Protocol (BNB Chain Privacy Hackathon, Zama track)",
+  "scripts": {
+    "install:all": "npm --prefix contracts install --legacy-peer-deps && npm --prefix web install",
+    "compile": "npm --prefix contracts run compile",
+    "test": "npm --prefix contracts test && npm --prefix web test",
+    "build:web": "npm --prefix web run build",
+    "dev:web": "npm --prefix web run dev"
+  }
+}
