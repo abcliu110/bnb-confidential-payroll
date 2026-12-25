@@ -8,6 +8,8 @@ Each employee can decrypt only their own salary and pay history. The employer (a
 auditor) can decrypt everything. A single publicly decryptable bit tells anyone whether the treasury covers
 the next payroll, without revealing any amount.
 
+**Live demo:** https://abcliu110.github.io/bnb-confidential-payroll/ (source in [`web/`](web/), built with `base: '/bnb-confidential-payroll/'` for GitHub Pages)
+
 ## Live BSC testnet deployment
 
 - **Network**: BNB Smart Chain testnet (`chainId: 97`)
